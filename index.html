@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aliança Francesa Rio · Presença nos eventos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#12307f;--vermelho:#d6282f;--gelo:#e8edf7;--tinta:#101a3a;--branco:#fff}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:400 17px/1.5 'Bricolage Grotesque',system-ui,sans-serif;color:var(--tinta);background:linear-gradient(90deg,var(--azul) 0 33.4%,var(--branco) 33.4% 66.7%,var(--vermelho) 66.7%) top/100% 10px no-repeat,var(--gelo);min-height:100vh}
+main{max-width:720px;margin:0 auto;padding:36px 18px 60px}
+main.largo{max-width:980px}
+.card{background:var(--branco);border-radius:6px;padding:28px 24px;box-shadow:0 1px 0 #c9d2e8}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.1;font-weight:800;margin:0 0 8px;color:var(--azul)}
+h2{font-size:22px;margin:0 0 12px;color:var(--azul)}
+.marca{font-weight:600;color:var(--vermelho);margin:0 0 14px}
+.ev{font-size:20px;font-weight:600;margin:0 0 6px}
+label{display:block;font-weight:600;margin:16px 0 0}
+input[type=text],input[type=email],input[type=password],select{width:100%;font:inherit;padding:12px;border:2px solid #b9c4e0;border-radius:4px;margin-top:6px;background:#fff}
+fieldset{border:0;padding:0;margin:20px 0 0}legend{font-weight:600;padding:0}
+.opt{display:flex;gap:10px;align-items:center;font-weight:400;margin:8px 0 0}
+.opt input{width:22px;height:22px;accent-color:var(--azul)}
+.btn{display:inline-block;font-family:inherit;font-weight:600;font-size:17px;background:var(--azul);color:#fff;border:0;border-radius:4px;padding:14px 22px;cursor:pointer;margin-top:22px;text-decoration:none}
+.btn.sec{background:var(--gelo);color:var(--azul)}
+.btn:disabled{opacity:.5;cursor:default}
+:is(a,button,input,select):focus-visible{outline:3px solid var(--vermelho);outline-offset:2px}
+#msg{min-height:1.5em;margin:12px 0 0;font-weight:600;color:var(--vermelho)}
+.redes{margin-top:20px;padding:16px;background:var(--gelo);border-radius:4px}
+.redes p{margin:0;font-weight:600;color:var(--azul)}
+.redes .btn{margin:10px 8px 0 0;padding:10px 16px;background:#fff}
+.barra{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:18px}.barra>*{flex:1 1 200px}.barra .btn{margin:0;flex:0 0 auto}
+.abas{display:flex;gap:6px;margin:0 0 14px;flex-wrap:wrap}.abas .btn{margin:0;padding:10px 18px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--gelo)}th{color:var(--azul)}
+.rolo{overflow-x:auto}
+.qr svg{width:min(100%,320px);height:auto;display:block;margin:10px auto}
+.centro{text-align:center}
+/* arte A4 */
+.pv{width:calc(210mm*.45);height:calc(297mm*.45);margin:0 auto;box-shadow:0 0 0 1px #c9d2e8}
+.a4{width:210mm;height:297mm;transform:scale(.45);transform-origin:0 0;background:#fff;display:flex;flex-direction:column;align-items:center;gap:9mm;padding:12mm;position:relative;overflow:hidden;color:var(--tinta);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.a4 .topo{width:100%;background:var(--azul);color:#fff;border-radius:6px;padding:12mm}
+.a4 .topo p{margin:0 0 6mm;font-size:20pt;font-weight:600}
+.a4 .topo h2{margin:0;color:#fff;font-size:56pt;line-height:1;font-weight:800}
+.a4 .qrbox{width:120mm;border:3mm solid var(--azul);border-radius:6px;padding:5mm}
+.a4 .qrbox svg{width:100%;height:auto;display:block}
+.a4 .evn{margin:0;font-size:26pt;font-weight:800;line-height:1.1;color:var(--azul);text-align:center}
+.a4 .dica{margin:0;font-size:17pt}
+.a4 .fita{position:absolute;left:0;right:0;bottom:0;height:10mm;background:linear-gradient(90deg,var(--azul) 0 33.4%,#fff 33.4% 66.7%,var(--vermelho) 66.7%)}
+@media print{@page{size:A4;margin:0}body{background:#fff!important}body *{visibility:hidden}#folha,#folha *{visibility:visible}#folha{position:fixed;left:0;top:0;width:210mm;height:297mm;box-shadow:none}#folha .a4{transform:none}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+// ===== CONFIGURAÇÃO: cole a URL /exec do Apps Script e os links das redes =====
+const API = 'COLE_AQUI_A_URL_EXEC_DO_APPS_SCRIPT';
+const REDES = [
+  ['Instagram', 'COLE_AQUI_O_LINK_DO_INSTAGRAM'],
+  ['Facebook', 'COLE_AQUI_O_LINK_DO_FACEBOOK'],
+  ['Canal do WhatsApp', 'COLE_AQUI_O_LINK_DO_CANAL_DO_WHATSAPP']
+];
+// ==============================================================================
+
+const CANAIS = ['Newsletter', 'Instagram', 'Facebook', 'Canal do WhatsApp', 'Outros'];
+const S = { chave: sessionStorage.chave || '', eventos: [], slug: '', rows: [], aba: 'pres', verEmail: false };
+const $ = s => document.querySelector(s), app = $('#app'), q = new URLSearchParams(location.search);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const aviso = (t, p) => app.innerHTML = `<section class="card"><h1>${t}</h1><p>${p}</p></section>`;
+async function api(d) {
+  const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) });
+  return r.json();
+}
+
+if (q.get('evento')) form(q.get('evento'));
+else if (q.has('admin')) admin();
+else aviso('Aliança Francesa Rio', 'Escaneie o QR Code do evento para confirmar sua presença.');
+
+/* ---------- Formulário do participante ---------- */
+async function form(slug) {
+  app.innerHTML = '<section class="card"><p>Carregando…</p></section>';
+  let i; try { i = await api({ acao: 'info', slug }); } catch { i = null; }
+  if (!i || !i.ok) return aviso('Evento não encontrado', 'Confira o QR Code ou fale com a equipe.');
+  if (i.encerrado) return aviso('Confirmações encerradas', 'Este evento já foi encerrado e não aceita mais confirmações.');
+
+  app.innerHTML = `<section class="card"><p class="marca">Aliança Francesa Rio</p><h1>Confirme sua presença</h1><p class="ev">${esc(i.nome)}</p>
+  <form id="f">
+    <label>Nome completo<input type="text" name="nome" required autocomplete="name"></label>
+    <fieldset><legend>É aluno(a) da AF Rio?</legend>
+      <label class="opt"><input type="radio" name="aluno" value="Oui" required> Oui</label>
+      <label class="opt"><input type="radio" name="aluno" value="Non"> Non</label></fieldset>
+    <label>Por qual canal ficou sabendo do evento?
+      <select name="canal" required><option value="">Selecione...</option>${CANAIS.map(c => `<option>${c}</option>`).join('')}</select></label>
+    <label id="lo" hidden>Qual canal?<input type="text" name="outro" maxlength="80"></label>
+    <fieldset><legend>Você aceita receber newsletter com nossos próximos eventos?</legend>
+      <label class="opt"><input type="radio" name="news" value="sim" required> Sim</label>
+      <label class="opt"><input type="radio" name="news" value="não"> Não</label></fieldset>
+    <label id="le" hidden>E-mail<input type="email" name="email" autocomplete="email" placeholder="seu@email.com"></label>
+    <div class="redes" id="redes" hidden><p>Siga as nossas redes sociais e fique por dentro!</p>
+      ${REDES.map(([n, u]) => `<a class="btn sec" href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`).join('')}</div>
+    <button class="btn" id="go">Confirmar presença</button><p id="msg" role="status"></p>
+  </form></section>`;
+
+  const f = $('#f'), uid = crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random();
+  f.addEventListener('change', () => {
+    const o = f.canal.value === 'Outros', n = f.news.value;
+    $('#lo').hidden = !o; f.outro.required = o;
+    $('#le').hidden = n !== 'sim'; f.email.required = n === 'sim';
+    $('#redes').hidden = n !== 'não';
+  });
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const b = $('#go'), m = $('#msg'); b.disabled = true; m.textContent = '';
+    const d = { acao: 'registrar', slug, uid, nome: f.nome.value, aluno: f.aluno.value, canal: f.canal.value, outro: f.outro.value, news: f.news.value, email: f.email.value };
+    const fatal = { dados: 'Confira os dados preenchidos.', evento: 'Evento não encontrado ou encerrado.' };
+    for (let t = 0; t < 4; t++) {
+      if (t) { m.textContent = 'Conexão instável, tentando de novo…'; await new Promise(ok => setTimeout(ok, 1500 * t + Math.random() * 1500)); }
+      try {
+        const r = await api(d);
+        if (r.ok) { app.innerHTML = `<section class="card"><p class="marca">Aliança Francesa Rio</p><h1>Presença confirmada!</h1><p>Merci, ${esc(d.nome.trim().split(' ')[0])}. Aproveite o evento.</p></section>`; return; }
+        if (fatal[r.erro]) { m.textContent = fatal[r.erro]; break; }
+      } catch {}
+    }
+    if (!m.textContent || m.textContent.startsWith('Conexão')) m.textContent = 'Não foi possível confirmar. Verifique a internet e tente de novo.';
+    b.disabled = false;
+  });
+}
+
+/* ---------- Painel da equipe ---------- */
+function admin() { app.className = 'largo'; S.chave ? carregarEventos() : login(); }
+
+function login(erro) {
+  app.innerHTML = `<section class="card" style="max-width:420px"><h1>Painel da equipe</h1>
+  <form id="l"><label>Senha<input type="password" id="pw" required autocomplete="current-password" autofocus></label>
+  <button class="btn" type="submit">Entrar</button><p id="msg" role="alert">${erro ? 'Senha incorreta.' : ''}</p></form></section>`;
+  $('#l').onsubmit = e => { e.preventDefault(); S.chave = $('#pw').value; carregarEventos(); };
+}
+
+async function carregarEventos(manter) {
+  let r; try { r = await api({ acao: 'eventos', chave: S.chave }); } catch { return aviso('Sem conexão', 'Não foi possível falar com a planilha. Confira a URL no arquivo.'); }
+  if (!r.ok) { sessionStorage.removeItem('chave'); S.chave = ''; return login(true); }
+  sessionStorage.chave = S.chave; S.eventos = r.eventos.reverse();
+  if (!manter && !S.slug && S.eventos.length) S.slug = S.eventos[0].slug;
+  S.slug ? carregarPres() : painel();
+}
+
+async function carregarPres() {
+  const r = await api({ acao: 'presencas', chave: S.chave, slug: S.slug });
+  S.rows = r.ok ? r.rows : []; painel();
+}
+
+function painel() {
+  const ev = S.eventos.find(e => e.slug === S.slug);
+  const abas = [['pres', 'Presenças'], ['qr', 'QR Code'], ['arte', 'Arte A4']];
+  app.innerHTML = `<h1>Painel da equipe</h1>
+  <div class="barra"><label style="margin:0">Evento<select id="ev">${S.eventos.length ? S.eventos.map(e => `<option value="${esc(e.slug)}" ${e.slug === S.slug ? 'selected' : ''}>${esc(e.nome)}${e.encerrado ? ' (encerrado)' : ''}</option>`).join('') : '<option value="">Nenhum evento ainda</option>'}</select></label>
+  <button class="btn sec" id="novo">Criar evento</button>
+  ${ev ? `<button class="btn sec" id="enc" style="color:var(--vermelho)">${ev.encerrado ? 'Reabrir confirmações' : 'Encerrar evento'}</button>` : ''}</div>
+  ${ev ? `<div class="abas">${abas.map(([k, t]) => `<button class="btn ${S.aba === k ? '' : 'sec'}" data-a="${k}">${t}</button>`).join('')}</div><section class="card" id="vista"></section>` : '<section class="card"><p>Crie o primeiro evento para gerar o QR Code.</p></section>'}`;
+
+  $('#ev').onchange = e => { S.slug = e.target.value; carregarPres(); };
+  $('#novo').onclick = criar;
+  if (ev) {
+    $('#enc').onclick = async () => {
+      if (!confirm(`Deseja realmente ${ev.encerrado ? 'reabrir' : 'encerrar'} este evento?`)) return;
+      const r = await api({ acao: 'toggle_encerrar', chave: S.chave, slug: S.slug });
+      r.ok ? carregarEventos(true) : alert('Não foi possível alterar o status do evento.');
+    };
+    document.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { S.aba = b.dataset.a; painel(); });
+    ({ pres: vPres, qr: vQR, arte: vArte })[S.aba]();
+  }
+}
+
+async function criar() {
+  const nome = (prompt('Nome do evento (aparece no formulário e na arte):') || '').trim(); if (!nome) return;
+  const slug = nome.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50);
+  const r = await api({ acao: 'criar', chave: S.chave, slug, nome });
+  if (!r.ok) return alert(r.erro === 'existe' ? 'Já existe um evento com esse nome. Use outro nome.' : 'Não foi possível criar o evento.');
+  S.slug = slug; S.aba = 'arte'; carregarEventos(true);
+}
+
+const mascara = e => { const p = String(e || '').split('@'); return !e ? '' : p.length === 2 ? p[0].slice(0, 2) + '••••@' + p[1] : '•••••@••••'; };
+
+function vPres() {
+  const n = S.rows.length, al = S.rows.filter(r => r.aluno === 'Oui').length;
+  $('#vista').innerHTML = `<h2>${n} presença${n === 1 ? '' : 's'} (${al} aluno${al === 1 ? '' : 's'})</h2>
+  <button class="btn sec" id="vt" style="margin:0 8px 12px 0">${S.verEmail ? 'Ocultar e-mails' : 'Mostrar e-mails'}</button><button class="btn sec" id="at" style="margin:0 0 12px">Atualizar lista</button>
+  <div class="rolo"><table><thead><tr><th>Data/Hora</th><th>Nome</th><th>Aluno(a)?</th><th>Canal</th><th>Newsletter?</th><th>E-mail</th></tr></thead><tbody>
+  ${S.rows.map(r => `<tr><td>${esc(r.data)}</td><td>${esc(r.nome)}</td><td>${esc(r.aluno)}</td><td>${esc(r.canal)}</td><td>${esc(r.news)}</td><td>${S.verEmail ? esc(r.email) : mascara(r.email)}</td></tr>`).join('') || '<tr><td colspan="6">Ninguém confirmou presença ainda.</td></tr>'}
+  </tbody></table></div>`;
+  $('#at').onclick = carregarPres;
+  $('#vt').onclick = () => { S.verEmail = !S.verEmail; vPres(); };
+}
+
+const link = () => location.origin + location.pathname + '?evento=' + S.slug;
+function qrSvg() { const c = qrcode(0, 'M'); c.addData(link()); c.make(); return c.createSvgTag(8, 2); }
+
+function vQR() {
+  const svg = qrSvg();
+  $('#vista').innerHTML = `<div class="centro"><h2>QR Code do evento</h2><div class="qr">${svg}</div>
+  <button class="btn" id="bx">Baixar QR (SVG)</button> <button class="btn sec" id="cp">Copiar link</button></div>`;
+  $('#bx').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })); a.download = 'qr-' + S.slug + '.svg'; a.click(); };
+  $('#cp').onclick = () => navigator.clipboard.writeText(link()).then(() => $('#cp').textContent = 'Link copiado');
+}
+
+function vArte() {
+  const ev = S.eventos.find(e => e.slug === S.slug);
+  $('#vista').innerHTML = `<div class="barra"><button class="btn" id="pr" style="margin:0">Imprimir / salvar como PDF</button></div>
+  <div class="pv" id="folha"><div class="a4">
+    <div class="topo"><p>Aliança Francesa Rio</p><h2>Confirme sua presença aqui.</h2></div>
+    <div class="qrbox">${qrSvg()}</div>
+    <p class="evn">${esc(ev ? ev.nome : '')}</p>
+    <p class="dica">Aponte a câmera do celular para o QR Code.</p>
+    <div class="fita"></div></div></div>`;
+  $('#pr').onclick = () => print();
+}
+</script>
+</body>
+</html>
