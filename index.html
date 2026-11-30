@@ -34,7 +34,7 @@ fieldset{border:0;padding:0;margin:20px 0 0}legend{font-weight:600;padding:0}
 <main id="app"></main>
 <script>
 // ===== CONFIGURAÇÃO: cole a URL /exec do Apps Script e os links das redes =====
-const API = 'https://script.google.com/macros/s/AKfycbz-S2c4CLMr6rG8tiN8GrKynsLHbicp6I-iTuaanDb3bNVaEl2krKmjZkZGAsor7-tb/exec';
+const API = 'https://script.google.com/macros/s/AKfycbz2jdcJBAN8zdMNFsB69HI8vGd5DAtaPJHeVxyjqWWMlpkvLFWsyZrpmJVuKBbaPpQl/exec';
 const REDES = [
   ['Instagram', 'https://www.instagram.com/rioaliancafrancesa/?hl=pt'],
   ['Facebook', 'https://www.facebook.com/aliancafrancesarj'],
@@ -55,7 +55,11 @@ async function api(d) {
   app.innerHTML = '<section class="card"><p>Carregando…</p></section>';
   let i; try { i = await api({ acao: 'info' }); } catch { i = null; }
   if (!i || !i.ok) return aviso('Sem conexão', 'Não foi possível carregar o formulário. Verifique a internet e tente de novo.');
-  if (!i.eventos.length) return aviso('Nenhum evento hoje', 'A confirmação de presença abre no dia de cada evento.');
+  if (!i.eventos.length) {
+    const fe = i.fechados || [];
+    if (!fe.length) return aviso('Nenhum evento hoje', 'A confirmação de presença abre no dia de cada evento.');
+    return aviso('Confirmações fechadas', fe.map(e => esc(e.nome) + ': ' + (e.motivo === 'antes' ? 'a confirmação abre às ' + esc(e.abre) + '.' : 'a confirmação já foi encerrada.')).join('<br>'));
+  }
   const varios = i.eventos.length > 1;
 
   app.innerHTML = `<section class="card"><p class="marca">Aliança Francesa Rio</p><h1>Confirme sua presença</h1>
